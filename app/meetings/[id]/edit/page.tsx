@@ -1,4 +1,5 @@
-﻿export const instant = false;
+﻿import { requireAuth } from "@/lib/require-auth";
+export const instant = false;
 
 
 import { notFound } from "next/navigation";
@@ -14,6 +15,7 @@ export default async function EditMeetingPage({
   params,
 }: PageProps) {
   await connection();
+  await requireAuth();
 
   const { id } = await params;
   const meetingId = Number(id);
@@ -38,4 +40,5 @@ export default async function EditMeetingPage({
     </main>
   );
 }
+
 

@@ -1,5 +1,7 @@
-
+﻿
 "use server";
+
+import { requireAuth } from "@/lib/require-auth";
 
 import { z } from "zod";
 import { sql } from "./db";
@@ -100,6 +102,7 @@ export async function createMeeting(
   prevState: MeetingFormState,
   formData: FormData
 ): Promise<MeetingFormState> {
+  await requireAuth();
   const validated = MeetingFormSchema.safeParse(
     getMeetingFormData(formData)
   );
@@ -165,6 +168,7 @@ export async function updateMeeting(
   prevState: MeetingFormState,
   formData: FormData
 ): Promise<MeetingFormState> {
+  await requireAuth();
   if (!Number.isSafeInteger(id) || id <= 0) {
     notFound();
   }
@@ -209,6 +213,7 @@ export async function updateMeeting(
 export async function deleteMeeting(
   id: number
 ): Promise<void> {
+  await requireAuth();
   if (!Number.isSafeInteger(id) || id <= 0) {
     notFound();
   }
@@ -229,3 +234,4 @@ export async function deleteMeeting(
 
   redirect("/meetings");
 }
+

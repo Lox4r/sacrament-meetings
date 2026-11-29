@@ -1,4 +1,4 @@
-
+﻿
 import { NextResponse } from "next/server";
 import { getMeetingById } from "@/lib/meetings-db";
 
@@ -15,7 +15,7 @@ export async function GET(
     );
   }
 
-  const meeting = getMeetingById(Number(id));
+  const meeting = await getMeetingById(Number(id));
 
   if (!meeting) {
     return NextResponse.json(
@@ -26,3 +26,4 @@ export async function GET(
 
   return NextResponse.json(meeting);
 }
+
